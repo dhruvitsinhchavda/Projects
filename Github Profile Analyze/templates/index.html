@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">GitHub Analyzer</div>
+    <div class="links">
+      <a href="/">Home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>GitHub Profile Analyzer</h1>
+      <p>Enter GitHub username and get a smart profile report.</p>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form action="/analyze" method="POST" class="form">
+        <input type="text" name="username" placeholder="Enter GitHub username..." required>
+        <button type="submit">Analyze Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    GitHub Profile Analyzer | Developed by <b>Chavda Dhruvitsinh Narendrasinh</b>
+  </footer>
+
+</body>
+</html>
